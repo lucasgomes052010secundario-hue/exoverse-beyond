@@ -1,0 +1,32 @@
+plugins { id 'net.minecraftforge.gradle' version '[6.0.16,6.2)' }
+
+group = 'dev.exoverse'
+version = '0.1.0'
+base.archivesName = 'exoverse-beyond'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// The pure-Java core is compiled straight into the mod jar.
+sourceSets.main.java.srcDirs = ['core/src/main/java', 'forge/src/main/java']
+sourceSets.main.resources.srcDirs = ['forge/src/main/resources']
+sourceSets.test.java.srcDirs = ['core/src/test/java']
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client { workingDirectory project.file('run'); mods { exoverse { source sourceSets.main } } }
+        server { workingDirectory project.file('run'); args '--nogui'; mods { exoverse { source sourceSets.main } } }
+    }
+}
+
+dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.3.0' }
+
+tasks.register('coreTest', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.exoverse.core.CoreTests'
+}
+tasks.named('check') { dependsOn 'coreTest' }
+
+jar {
+    manifest.attributes('Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}

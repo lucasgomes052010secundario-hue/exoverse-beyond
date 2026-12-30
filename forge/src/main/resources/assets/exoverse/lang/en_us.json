@@ -1,0 +1,5 @@
+{
+  "item.exoverse.atmosphere_analyzer": "Atmosphere Analyzer",
+  "message.exoverse.sealed": "Sealed: %s blocks of enclosed volume",
+  "message.exoverse.leak": "Not sealed (open, leaking, or larger than %s blocks)"
+}
